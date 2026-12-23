@@ -25,6 +25,15 @@ chiluverisuryateja-Library-Management-main/
 │   ├── urls.py          # Explicit path() routes
 │   ├── admin.py         # Django Admin registrations
 │   └── tests.py         # API unit tests
+├── frontend/            # React + Vite frontend integrated with backend APIs
+│   ├── src/
+│   │   ├── api/         # Fetch client & endpoint wrappers
+│   │   ├── components/  # Reusable UI components (Layout, BookCard, Modals, etc.)
+│   │   ├── context/     # AuthContext & ToastContext
+│   │   ├── pages/       # Auth, Catalog, Book Detail, Borrows, Admin views
+│   │   └── utils/       # Formatters & helpers
+│   ├── vite.config.js   # Dev proxy (/api -> http://127.0.0.1:8000)
+│   └── package.json
 ├── build.sh             # Render build script (install, collectstatic, migrate)
 ├── .env.example         # Environment variable template
 ├── .gitignore
@@ -83,9 +92,17 @@ python manage.py migrate
 # 5. Create an admin account
 python manage.py createsuperuser
 
-# 6. Start the server
+# 6. Start the backend server
 python manage.py runserver
+
+# 7. Start the React frontend (in a second terminal; requires Node.js 18+)
+cd frontend
+cp .env.example .env
+npm install
+npm run dev
 ```
+
+Frontend runs at `http://localhost:5173` and connects to the live Render backend (`https://chiluverisuryateja-library-management.onrender.com`) by default via `VITE_API_BASE_URL`.
 
 ---
 
