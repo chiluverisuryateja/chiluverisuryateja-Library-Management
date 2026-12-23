@@ -14,7 +14,7 @@ Converted from the original Python CLI Library Management app into a **Django + 
 chiluverisuryateja-Library-Management-main/
 ├── library_project/
 │   ├── settings.py      # Django, DRF, WhiteNoise & Supabase PostgreSQL config
-│   ├── urls.py          # Root URLs (/, /admin/, /api/)
+│   ├── urls.py          # Root URLs (/admin/, /api/)
 │   ├── wsgi.py
 │   └── asgi.py
 ├── library/
@@ -47,7 +47,6 @@ chiluverisuryateja-Library-Management-main/
 
 | Method | Endpoint | View Class | Base Type | Access |
 | :--- | :--- | :--- | :--- | :--- |
-| `GET` | `/` | `APIRootView` | `APIView` | Public |
 | `POST` | `/api/auth/register/` | `RegisterView` | `generics.CreateAPIView` | Public |
 | `POST` | `/api/auth/login/` | `LoginView` | `APIView` | Public |
 | `POST` | `/api/auth/logout/` | `LogoutView` | `APIView` | Authenticated |
